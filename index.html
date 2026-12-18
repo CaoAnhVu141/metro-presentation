@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metro LBS — Local Beam Search &amp; Online Search</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topBar">
+  <div class="topBarTitle">
+    <strong>Mạng lưới trạm Metro TP.HCM</strong>
+    <span>Local Beam Search &amp; Online Search</span>
+  </div>
+
+  <nav class="modeSwitch" id="modeSwitch">
+    <button class="modeButton isActive" data-mode="demo">Demo</button>
+    <button class="modeButton" data-mode="talk">Thuyết trình</button>
+  </nav>
+</header>
+
+<!-- ============ CHẾ ĐỘ DEMO ============ -->
+<main id="demoMode">
+
+  <nav class="tabBar" id="tabBar">
+    <button class="tabButton isActive" data-tab="beam">Local Beam Search — đặt trạm ở đâu</button>
+    <button class="tabButton" data-tab="online">Online Search — đi đường nào</button>
+  </nav>
+
+  <!-- ---- Tab Local Beam Search ---- -->
+  <section class="tabPanel isActive" id="tabBeam">
+    <aside class="sidePanel">
+      <h2>Tham số</h2>
+
+      <label class="field">
+        <span>Số phương án giữ song song (beamWidth)</span>
+        <div class="segmented" id="beamWidthPicker">
+          <button data-value="1">1</button>
+          <button data-value="3">3</button>
+          <button class="isActive" data-value="5">5</button>
+          <button data-value="10">10</button>
+        </div>
+      </label>
+
+      <label class="field">
+        <span>Trọng số chi phí <b id="costWeightLabel">0.10</b></span>
+        <input type="range" id="costWeightInput" min="0.05" max="0.5" step="0.05" value="0.1">
+      </label>
+
+      <div class="buttonRow">
+        <button class="primaryButton" id="beamStepButton">Chạy 1 vòng</button>
+        <button class="ghostButton" id="beamRunButton">Chạy tới khi hội tụ</button>
+        <button class="ghostButton" id="beamResetButton">Làm lại</button>
+      </div>
+
+      <h2>Phương án tốt nhất</h2>
+      <dl class="statList" id="beamStats"></dl>
+
+      <h2>Hội tụ</h2>
+      <div class="chartBox"><canvas id="beamChart"></canvas></div>
+    </aside>
+
+    <div class="mapPanel">
+      <div class="mapHead">
+        <h2>Bản đồ</h2>
+        <ul class="legend">
+          <li><i class="swatch swatchExisting"></i>Trạm hiện hữu</li>
+          <li><i class="swatch swatchNew"></i>Trạm mới đề xuất</li>
+          <li><i class="swatch swatchPop"></i>Dân số phường</li>
+        </ul>
+      </div>
+      <div class="mapBox"><canvas id="beamMap"></canvas></div>
+      <p class="mapNote" id="beamNote">Bấm <b>Chạy 1 vòng</b> để xem thuật toán chỉnh dần vị trí trạm.</p>
+    </div>
+  </section>
+
+  <!-- ---- Tab Online Search ---- -->
+  <section class="tabPanel" id="tabOnline">
+    <aside class="sidePanel">
+      <h2>Chuyến đi</h2>
+
+      <label class="field">
+        <span>Trạm xuất phát</span>
+        <select id="startStationInput"></select>
+      </label>
+
+      <label class="field">
+        <span>Trạm đích</span>
+        <select id="goalStationInput"></select>
+      </label>
+
+      <div class="buttonRow">
+        <button class="primaryButton" id="onlineStepButton">Đi 1 bước</button>
+        <button class="ghostButton" id="onlineRunButton">Chạy hết lượt</button>
+        <button class="ghostButton" id="onlineResetButton">Xoá trí nhớ</button>
+      </div>
+
+      <dl class="statList" id="onlineStats"></dl>
+
+      <h2>Bảng ước lượng còn lại tới đích</h2>
+      <p class="hint">Ô vừa được thuật toán sửa sẽ sáng lên.</p>
+      <div class="tableBox"><table id="guessTable"></table></div>
+    </aside>
+
+    <div class="mapPanel">
+      <div class="mapHead">
+        <h2>Mạng lưới 38 trạm</h2>
+        <ul class="legend">
+          <li><i class="swatch swatchExisting"></i>Đoạn nối</li>
+          <li><i class="swatch swatchFirst"></i>Lượt đầu</li>
+          <li><i class="swatch swatchLast"></i>Lượt gần nhất</li>
+        </ul>
+      </div>
+      <div class="mapBox"><canvas id="onlineMap"></canvas></div>
+      <p class="mapNote" id="onlineNote">Chọn 2 trạm rồi bấm <b>Đi 1 bước</b>.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ CHẾ ĐỘ THUYẾT TRÌNH ============ -->
+<main id="talkMode" hidden>
+  <section class="slideStage">
+    <div class="slideHead">
+      <span class="slideCount" id="slideCount"></span>
+      <h2 id="slideTitle"></h2>
+    </div>
+    <div class="slideBody">
+      <div class="mapBox"><canvas id="slideMap"></canvas></div>
+      <aside class="slideSide">
+        <dl class="statList" id="slideStats"></dl>
+        <p class="slideSay" id="slideSay"></p>
+      </aside>
+    </div>
+    <div class="slideFoot">
+      <button class="ghostButton" id="slidePrevButton">← Trước</button>
+      <div class="slideDots" id="slideDots"></div>
+      <button class="primaryButton" id="slideNextButton">Sau →</button>
+    </div>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="geo.js"></script>
+<script src="beam.js"></script>
+<script src="online.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

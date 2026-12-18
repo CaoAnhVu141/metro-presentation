@@ -1,0 +1,350 @@
+/* ===== Bảng màu, đã kiểm tra tách biệt cả với mắt mù màu ===== */
+:root {
+  --pagePlane:    #0b0b0b;
+  --surface:      #191919;
+  --surfaceHigh:  #202020;
+  --textPrimary:  #efefef;
+  --textSecondary:#9c9c9c;
+  --gridLine:     #303030;
+  --axisLine:     #474747;
+  --border:       rgba(255, 255, 255, 0.10);
+
+  --existing:     #338ced;  /* mạng lưới đang có */
+  --before:       #e76624;  /* trạng thái chưa tối ưu */
+  --after:        #00a888;  /* trạng thái đã tối ưu */
+
+  --good:         #0aac23;
+  --warning:      #fbb315;
+  --bad:          #dc3c3d;
+
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--pagePlane);
+  color: var(--textPrimary);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--textSecondary);
+}
+
+/* ===== Thanh trên cùng ===== */
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.topBarTitle strong { font-size: 16px; }
+
+.topBarTitle span {
+  margin-left: 12px;
+  color: var(--textSecondary);
+  font-size: 13px;
+}
+
+.modeSwitch {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--pagePlane);
+}
+
+.modeButton,
+.tabButton,
+.segmented button {
+  border: 0;
+  background: transparent;
+  color: var(--textSecondary);
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 7px 16px;
+  transition: background 0.12s, color 0.12s;
+}
+
+.modeButton:hover,
+.tabButton:hover,
+.segmented button:hover { color: var(--textPrimary); }
+
+.modeButton.isActive,
+.segmented button.isActive {
+  background: var(--surfaceHigh);
+  color: var(--textPrimary);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+/* ===== Thanh chọn khối ===== */
+.tabBar {
+  display: flex;
+  gap: 4px;
+  padding: 10px 24px 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.tabButton {
+  border-radius: 8px 8px 0 0;
+  padding: 10px 18px;
+  border-bottom: 2px solid transparent;
+}
+
+.tabButton.isActive {
+  color: var(--textPrimary);
+  border-bottom-color: var(--existing);
+}
+
+/* ===== Bố cục 2 cột ===== */
+.tabPanel { display: none; }
+
+.tabPanel.isActive {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 18px;
+  padding: 18px 24px 26px;
+  align-items: start;
+}
+
+.sidePanel,
+.mapPanel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.sidePanel { display: flex; flex-direction: column; gap: 6px; }
+
+.sidePanel h2 { margin-top: 14px; }
+.sidePanel h2:first-child { margin-top: 0; }
+
+/* ===== Điều khiển ===== */
+.field { display: block; margin-bottom: 12px; }
+
+.field > span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--textSecondary);
+  font-size: 12.5px;
+}
+
+.field b { color: var(--textPrimary); font-variant-numeric: tabular-nums; }
+
+.segmented {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--pagePlane);
+}
+
+.segmented button { flex: 1; padding: 6px 0; font-variant-numeric: tabular-nums; }
+
+select,
+input[type="range"] {
+  width: 100%;
+  font: inherit;
+  color: var(--textPrimary);
+  accent-color: var(--existing);
+}
+
+select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--pagePlane);
+}
+
+.buttonRow { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+
+.primaryButton,
+.ghostButton {
+  flex: 1 1 auto;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+  transition: filter 0.12s;
+}
+
+.primaryButton {
+  border: 0;
+  background: var(--existing);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ghostButton {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--textSecondary);
+}
+
+.primaryButton:hover,
+.ghostButton:hover { filter: brightness(1.18); }
+
+.primaryButton:disabled,
+.ghostButton:disabled { opacity: 0.4; cursor: default; filter: none; }
+
+/* ===== Bảng số liệu ===== */
+.statList { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; }
+
+.statList dt { color: var(--textSecondary); font-size: 12.5px; }
+
+.statList dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.statList dd.isGood { color: var(--good); }
+.statList dd.isBad  { color: var(--bad); }
+
+.hint { margin: 0 0 8px; color: var(--textSecondary); font-size: 12px; }
+
+/* ===== Bảng ước lượng ===== */
+.tableBox { max-height: 260px; overflow-y: auto; border-radius: 8px; }
+
+#guessTable { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+
+#guessTable th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  color: var(--textSecondary);
+  font-weight: 500;
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+#guessTable td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+#guessTable td:not(:first-child) { text-align: right; }
+
+#guessTable tr.justChanged td { background: rgba(0, 168, 136, 0.18); }
+#guessTable tr.isHere td { box-shadow: inset 2px 0 0 var(--existing); }
+
+/* ===== Bản đồ và biểu đồ ===== */
+.mapHead { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+.legend { display: flex; gap: 16px; margin: 0 0 10px; padding: 0; list-style: none; }
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--textSecondary);
+  font-size: 12.5px;
+}
+
+.swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.swatchExisting { background: var(--existing); }
+.swatchNew,
+.swatchLast     { background: var(--after); }
+.swatchFirst    { background: var(--before); }
+.swatchPop      { background: linear-gradient(90deg, #4a2a14, #e76624); }
+
+.mapBox { position: relative; width: 100%; aspect-ratio: 4 / 3; }
+.mapBox canvas { width: 100%; height: 100%; display: block; }
+
+.chartBox { position: relative; width: 100%; aspect-ratio: 16 / 7; }
+.chartBox canvas { width: 100%; height: 100%; display: block; }
+
+.mapNote { margin: 10px 0 0; color: var(--textSecondary); font-size: 12.5px; }
+.mapNote b { color: var(--textPrimary); font-weight: 600; }
+
+/* ===== Chế độ thuyết trình ===== */
+.slideStage {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 22px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.slideHead { display: flex; align-items: baseline; gap: 14px; }
+
+.slideCount {
+  color: var(--textSecondary);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+
+.slideHead h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--textPrimary);
+}
+
+.slideBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.slideSide { display: flex; flex-direction: column; gap: 16px; }
+
+.slideSay {
+  margin: 0;
+  padding: 14px;
+  border-radius: 10px;
+  border-left: 3px solid var(--after);
+  background: var(--pagePlane);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.slideFoot { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+.slideFoot .primaryButton,
+.slideFoot .ghostButton { flex: 0 0 auto; min-width: 120px; }
+
+.slideDots { display: flex; gap: 7px; }
+
+.slideDots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--axisLine);
+  cursor: pointer;
+}
+
+.slideDots i.isActive { background: var(--after); }
+
+/* ===== Màn hình hẹp ===== */
+@media (max-width: 980px) {
+  .tabPanel.isActive,
+  .slideBody { grid-template-columns: minmax(0, 1fr); }
+  .tabBar { overflow-x: auto; }
+}
