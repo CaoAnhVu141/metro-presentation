@@ -4,17 +4,17 @@ const DATA = window.METRO_DATA;
 const CONFIG = DATA.config;
 
 const COLOR = {
-  existing: "#338ced",
-  before: "#e76624",
-  after: "#00a888",
-  good: "#0aac23",
-  warning: "#fbb315",
-  bad: "#dc3c3d",
-  surface: "#191919",
-  grid: "#303030",
-  axis: "#474747",
-  textPrimary: "#efefef",
-  textSecondary: "#9c9c9c",
+  existing: "#2563eb",
+  before: "#ea580c",
+  after: "#059669",
+  good: "#16a34a",
+  warning: "#d97706",
+  bad: "#dc2626",
+  surface: "#ffffff",
+  grid: "#e5e7eb",
+  axis: "#9ca3af",
+  textPrimary: "#111827",
+  textSecondary: "#4b5563",
 };
 
 const EARTH_RADIUS_KM = 6371.0;
@@ -188,8 +188,8 @@ function drawLabel(ctx, text, x, y, color) {
   ctx.fillText(text, x, y);
 }
 
-// Dải màu nền dân số: cam nhạt tới cam đậm, một tông duy nhất
-const POP_RAMP = ["#3a2111", "#5c3215", "#7f4418", "#a8561b", "#d0631f", "#e76624"];
+// Dải màu nền dân số: cam nhạt tới cam đậm cho nền trắng
+const POP_RAMP = ["#fef3c7", "#fde68a", "#fdba74", "#fb923c", "#f97316", "#ea580c"];
 
 function popColor(value, maxValue) {
   const t = Math.min(1, Math.max(0, value / maxValue));

@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metro LBS — Local Beam Search &amp; Online Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -119,24 +122,27 @@
 
 </main>
 
-<!-- ============ CHẾ ĐỘ THUYẾT TRÌNH ============ -->
+<!-- ============ CHẾ ĐỘ THUYẾT TRÌNH (SLIDE DECK) ============ -->
 <main id="talkMode" hidden>
   <section class="slideStage">
-    <div class="slideHead">
-      <span class="slideCount" id="slideCount"></span>
-      <h2 id="slideTitle"></h2>
+    <div class="slideCard">
+      <div class="slideHead">
+        <span class="slideBadge" id="slideBadge"></span>
+        <h2 id="slideTitle"></h2>
+        <span class="slideCount" id="slideCount"></span>
+      </div>
+      <div class="slideContent" id="slideContent"></div>
+      <div class="slideNotes" id="slideNotes" hidden></div>
     </div>
-    <div class="slideBody">
-      <div class="mapBox"><canvas id="slideMap"></canvas></div>
-      <aside class="slideSide">
-        <dl class="statList" id="slideStats"></dl>
-        <p class="slideSay" id="slideSay"></p>
-      </aside>
-    </div>
+
     <div class="slideFoot">
       <button class="ghostButton" id="slidePrevButton">← Trước</button>
       <div class="slideDots" id="slideDots"></div>
-      <button class="primaryButton" id="slideNextButton">Sau →</button>
+      <div class="slideTools">
+        <button class="ghostButton" id="slideNotesToggle" title="Bật/tắt gợi ý lời nói (N)">Lời nói</button>
+        <button class="ghostButton" id="slideFullscreenButton" title="Toàn màn hình (F)">Toàn màn hình</button>
+        <button class="primaryButton" id="slideNextButton">Sau →</button>
+      </div>
     </div>
   </section>
 </main>

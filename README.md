@@ -14,7 +14,7 @@ Không cần cài gì, không cần server. Mở `index.html` bằng trình duy�
 | Local Beam Search | Chọn `beamWidth`, chỉnh trọng số chi phí, chạy từng vòng, xem 10 trạm dịch chuyển dần |
 | Online Search | Chọn trạm đi và trạm đến, bấm từng bước, xem bảng ước lượng được sửa |
 
-**Thuyết trình** — 7 màn chạy theo kịch bản, mỗi màn có sẵn số liệu và câu dẫn.
+**Thuyết trình** — 11 slide trình chiếu lý thuyết & thực nghiệm theo báo cáo, hỗ trợ toàn màn hình (`F`) và gợi ý lời nói (`N`).
 Bấm mũi tên trái phải trên bàn phím để chuyển màn.
 
 ## Các file

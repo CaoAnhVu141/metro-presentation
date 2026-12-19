@@ -48,6 +48,18 @@ function lrtaStep() {
   const here = state.currentName;
   const guess = state.guessToGoal;
 
+  // Công thức LRTA* cho từng trạm kề:
+  //
+  //   F(here -> next) = cost(here, next) + H(next, goal)
+  //
+  // Trong đó:
+  // - cost(here, next): khoảng cách đi qua đoạn ray hiện tại;
+  // - H(next, goal): ước lượng từ trạm kề tới đích.
+  //
+  // Nếu trạm `next` chưa từng được quan sát, H được khởi tạo bằng khoảng
+  // cách chim bay. Những lần chạy sau sẽ dùng giá trị đã học trong
+  // `guessToGoal`, thay vì tính lại từ đầu.
+
   let bestName = null;
   let bestGuess = Infinity;
 
@@ -55,6 +67,7 @@ function lrtaStep() {
     if (!(nextName in guess)) {
       guess[nextName] = crowFlyKm(nextName, state.goalName);
     }
+    // Tính F cho trạm kề; LRTA* chọn F nhỏ nhất.
     const totalGuess = km + guess[nextName];
     if (totalGuess < bestGuess) {
       bestGuess = totalGuess;
@@ -62,9 +75,13 @@ function lrtaStep() {
     }
   }
 
+  // H(here, goal) <- min_next F(here -> next)
+  // Đây là bước "học": nếu hướng hiện tại không tốt như tưởng tượng,
+  // ước lượng của trạm đang đứng sẽ tăng lên để các lượt sau tránh hướng đó.
   guess[here] = bestGuess;
   state.lastChangedName = here;
 
+  // Di chuyển thật sang trạm có F nhỏ nhất và cộng chi phí đoạn đường.
   state.totalKm += RAIL.network[here][bestName];
   state.currentName = bestName;
   state.walkedPath.push(bestName);
